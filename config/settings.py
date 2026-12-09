@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
 Django settings for config project.
 
@@ -32,6 +33,22 @@ ALLOWED_HOSTS = []
 
 
 
+=======
+
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+# SECURITY
+SECRET_KEY = 'django-insecure-change-this-key-for-local-development'
+DEBUG = True
+
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+
+
+# APPLICATIONS
+>>>>>>> dd335be (Updated Employee Management API project)
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -40,15 +57,32 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+<<<<<<< HEAD
     'rest_framework',
+=======
+    # Third-party apps
+    'rest_framework',
+    'corsheaders',
+
+    # Local apps
+>>>>>>> dd335be (Updated Employee Management API project)
     'employees',
 ]
 
 
+<<<<<<< HEAD
 
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+=======
+# MIDDLEWARE
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+
+    'corsheaders.middleware.CorsMiddleware',
+
+>>>>>>> dd335be (Updated Employee Management API project)
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -57,6 +91,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+<<<<<<< HEAD
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
@@ -67,6 +102,26 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
+=======
+
+# URL CONFIGURATION
+ROOT_URLCONF = 'config.urls'
+
+
+# TEMPLATES
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+
+        'DIRS': [
+            BASE_DIR / 'config' / 'templates',
+        ],
+
+        'APP_DIRS': True,
+
+        'OPTIONS': {
+            'context_processors': [
+>>>>>>> dd335be (Updated Employee Management API project)
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -76,9 +131,17 @@ TEMPLATES = [
 ]
 
 
+<<<<<<< HEAD
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+=======
+# WSGI
+WSGI_APPLICATION = 'config.wsgi.application'
+
+
+# DATABASE
+>>>>>>> dd335be (Updated Employee Management API project)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -87,9 +150,13 @@ DATABASES = {
 }
 
 
+<<<<<<< HEAD
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
+=======
+# PASSWORD VALIDATION
+>>>>>>> dd335be (Updated Employee Management API project)
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -106,18 +173,26 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+<<<<<<< HEAD
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
+=======
+# LANGUAGE AND TIME
+LANGUAGE_CODE = 'en-us'
+
+TIME_ZONE = 'Asia/Kolkata'
+>>>>>>> dd335be (Updated Employee Management API project)
 
 USE_I18N = True
 
 USE_TZ = True
 
 
+<<<<<<< HEAD
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
@@ -132,3 +207,27 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+=======
+# STATIC FILES
+STATIC_URL = 'static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'config' / 'static',
+]
+
+
+# DEFAULT PRIMARY KEY
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# DJANGO REST FRAMEWORK
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ],
+}
+
+
+# CORS SETTINGS (Development only)
+CORS_ALLOW_ALL_ORIGINS = True
+>>>>>>> dd335be (Updated Employee Management API project)
