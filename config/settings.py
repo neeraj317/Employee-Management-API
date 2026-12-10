@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 # Local par fallback key use hoti hai. Render par SECRET_KEY environment variable set karo.
 SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
+    SECRET_KEY = 'jf736wh(7vklv^xyo&7pqje+ju@-i1hp6@6(_12%uyhf_*p*_@'
     "django-insecure-change-this-key-for-local-development-only",
 )
 
